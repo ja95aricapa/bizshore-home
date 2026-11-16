@@ -8,13 +8,14 @@ configuración compartida del host pertenece al repositorio privado
 ## Publicación
 
 GitHub conserva el código y el historial; un `git push` no despliega el sitio.
-Desde el PC, con los repositorios actualizados, limpios y en `main`, ejecuta en
-`bizshore-platform`:
+Desde el PC, con los repositorios actualizados, limpios y en `main`, usa el
+controlador `bizshore-deploy`:
 
 ```bash
-./scripts/bizshore status
-./scripts/bizshore ci home
-./scripts/bizshore deploy home
+bizshore status
+bizshore ci home
+bizshore build home
+bizshore deploy home
 ```
 
 El CLI exige que el SHA local coincida con `origin/main`, corre lint/build,
@@ -37,7 +38,7 @@ Usa el comando local con el SHA completo de una release que ya exista en el
 host:
 
 ```bash
-./scripts/bizshore rollback home <SHA_COMPLETO>
+bizshore rollback home <SHA_COMPLETO>
 ```
 
 Comprueba el estado con `home-state` y vuelve a verificar ambos dominios. La

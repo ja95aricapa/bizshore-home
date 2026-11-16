@@ -2,6 +2,19 @@
 
 Sitio web corporativo informativo para BizShore Solutions SAS, desarrollado con React y Vite.
 
+## Arquitectura e integración BizShore
+
+Home es una SPA estática: React y React Router producen `dist/`, que el
+controlador `bizshore` publica como una release identificada por SHA. No tiene
+API propia ni datos de runtime. Cloudflare Tunnel lleva `bizshore.net` y
+`www.bizshore.net` al Caddy compartido de `bizshore-platform`, que sirve el
+symlink `current` del sitio. Las rutas, TLS y servicios compartidos pertenecen
+a `bizshore-platform`; build, publicación y rollback pertenecen a
+[`bizshore-deploy`](https://github.com/ja95aricapa/bizshore-deploy).
+
+Consulta [arquitectura y límites](ARCHITECTURE.md), [publicación y rollback](DEPLOY.md)
+y el [contrato de lifecycle de BizShore](https://github.com/ja95aricapa/bizshore-deploy/blob/main/docs/LIFECYCLE.md).
+
 ## Requisitos
 
 - Node.js 20+
@@ -47,7 +60,7 @@ inventario de nombres, consumidores y estado de compilación está en
 ## Despliegue
 
 Bizshore Home publica únicamente el bundle estático `dist/` mediante el CLI
-local del repositorio `bizshore-platform`; un `git push` no despliega el sitio.
+local `bizshore` de `bizshore-deploy`; un `git push` no despliega el sitio.
 GitHub se conserva como remoto de código, sin Actions ni Releases en el flujo
 de publicación. El procedimiento está en [DEPLOY.md](DEPLOY.md) y en el
 backlog de la plataforma. La configuración compartida de Caddy, Cloudflare
