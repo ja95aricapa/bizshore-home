@@ -16,16 +16,16 @@ flowchart LR
   Caddy --> Current[Release estática current]
   Current --> Browser[React SPA / React Router]
   Browser --> Forms[Formspree opcional]
-  Dev[Checkout bizshore-home] --> CI[bizshore ci/build]
+  Dev[Checkout bizshore-home] --> CI[bizshore-devops ci/build]
   CI --> Artifact[dist validado con SHA]
-  Artifact --> Deploy[bizshore-deploy CLI]
+  Artifact --> Deploy[bizshore-devops CLI]
   Deploy --> Host[Importador estático restringido]
   Host --> Current
 ```
 
 Cloudflare Tunnel y Caddy son capacidades compartidas, propiedad de
 `bizshore-platform`. Los dominios `bizshore.net` y `www.bizshore.net` terminan
-en el vhost de Home. El controlador `bizshore-deploy` valida y transfiere solo
+en el vhost de Home. El controlador `bizshore-devops` valida y transfiere solo
 el artefacto estático de Home mediante la cuenta SSH restringida. Cada release
 se conserva por SHA y el rollback cambia el enlace `current` a una release
 retenida.
@@ -36,10 +36,10 @@ almacena esos envíos ni los procesa en el host.
 
 ## Operación y límites
 
-- Local: `npm run lint` y `npm run build`; el controlador expone `bizshore ci home`.
-- Publicar: `bizshore build home` y `bizshore deploy home` desde un checkout
+- Local: `npm run lint` y `npm run build`; el controlador expone `bizshore-devops ci home`.
+- Publicar: `bizshore-devops build home` y `bizshore-devops deploy home` desde un checkout
   limpio en `main` que coincida con GitHub.
-- Revertir: `bizshore rollback home <full-sha>` a una release estática retenida.
+- Revertir: `bizshore-devops rollback home <full-sha>` a una release estática retenida.
 - Las rutas públicas, Caddy, Tunnel y monitores son cambios de plataforma y se
   gestionan en `bizshore-platform`.
 - El bundle es regenerable; no hay datos productivos propios que requieran una
@@ -47,4 +47,4 @@ almacena esos envíos ni los procesa en el host.
   compartida de entrada y del almacenamiento de releases.
 
 Los comandos y sus gates están en [DEPLOY.md](DEPLOY.md); la propiedad de la
-capa compartida está en el [control plane](https://github.com/ja95aricapa/bizshore-deploy/blob/main/docs/CONTROL-PLANE.md).
+capa compartida está en el [control plane](https://github.com/ja95aricapa/bizshore-devops/blob/main/docs/CONTROL-PLANE.md).
