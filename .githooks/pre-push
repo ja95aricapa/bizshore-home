@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# pre-push: corre la CI local antes de subir a GitHub (la CI de GitHub está
+# desactivada por diseño). Se activa con:
+#   git config core.hooksPath .githooks
+# Para una excepción puntual existe `git push --no-verify`.
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+export BIZSHORE_CLI_PYTHON="${BIZSHORE_CLI_PYTHON:-$HOME/.local/share/bizshore-cli-venv/bin/python}"
+echo "==> pre-push: bizshore-devops ci home"
+bizshore-devops ci home
