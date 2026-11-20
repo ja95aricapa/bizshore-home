@@ -1,0 +1,10 @@
+{
+  "uses_version": 1,
+  "name": "home",
+  "uses": {
+    "monitor": {
+      "urls": ["https://bizshore.net", "https://www.bizshore.net"],
+      "health": {"path": "/", "interval_seconds": 60}
+    }
+  }
+}
