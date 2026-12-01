@@ -40,6 +40,9 @@ y el [contrato de lifecycle de BizShore](https://github.com/ja95aricapa/bizshore
 - VITE_FORMSPREE_ENDPOINT: endpoint de Formspree para el formulario de contacto
 
 Si VITE_FORMSPREE_ENDPOINT no existe, el formulario mostrara aviso y ofrecera envio por correo directo.
+El formulario usa el campo `_gotcha` de Formspree como honeypot y validacion nativa del navegador; limita
+el spam automatizado basico, pero la restriccion del dominio de origen y los filtros avanzados se configuran
+en el panel del formulario de Formspree.
 Estas variables son configuración pública de compilación, no secretos. El
 despliegue publica solo el bundle estático; el servidor no requiere ni lee un
 `.env` para servirlo. Si se mantiene una copia privada de `.env` en el host, es

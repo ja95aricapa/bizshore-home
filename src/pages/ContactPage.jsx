@@ -9,18 +9,23 @@ function ContactPage({ copy, lang }) {
 
 	const handleSubmit = async (event) => {
 		event.preventDefault();
+		const form = event.currentTarget;
+
+		if (status === "submitting" || !form.reportValidity()) {
+			return;
+		}
 
 		if (!siteConfig.formspreeEndpoint) {
 			setStatus("missing-endpoint");
 			return;
 		}
 
-		const formData = new FormData(event.currentTarget);
-		const honeypot = String(formData.get("website") || "");
+		const formData = new FormData(form);
+		const honeypot = String(formData.get("_gotcha") || "");
 
 		if (honeypot.trim().length > 0) {
 			setStatus("success");
-			event.currentTarget.reset();
+			form.reset();
 			return;
 		}
 
@@ -29,6 +34,7 @@ function ContactPage({ copy, lang }) {
 			email: formData.get("email"),
 			message: formData.get("message"),
 			source: "bizshore-home-contact-page",
+			_gotcha: honeypot,
 		};
 
 		setStatus("submitting");
@@ -36,7 +42,7 @@ function ContactPage({ copy, lang }) {
 
 		if (result.ok) {
 			setStatus("success");
-			event.currentTarget.reset();
+			form.reset();
 			return;
 		}
 
@@ -104,7 +110,7 @@ function ContactPage({ copy, lang }) {
 						</ul>
 					</aside>
 
-					<form className='contact-form' onSubmit={handleSubmit} noValidate>
+					<form className='contact-form' onSubmit={handleSubmit}>
 						<header className='contact-form-head'>
 							<span className='contact-form-eyebrow'>
 								{copy.contact.form.eyebrow}
@@ -120,6 +126,8 @@ function ContactPage({ copy, lang }) {
 									id='name'
 									name='name'
 									type='text'
+									autoComplete='name'
+									maxLength={120}
 									placeholder={copy.contact.form.namePlaceholder}
 									required
 								/>
@@ -130,6 +138,8 @@ function ContactPage({ copy, lang }) {
 									id='email'
 									name='email'
 									type='email'
+									autoComplete='email'
+									maxLength={254}
 									placeholder={copy.contact.form.emailPlaceholder}
 									required
 								/>
@@ -142,6 +152,7 @@ function ContactPage({ copy, lang }) {
 								id='message'
 								name='message'
 								rows='5'
+								maxLength={5000}
 								placeholder={copy.contact.form.messagePlaceholder}
 								required
 							/>
@@ -150,7 +161,7 @@ function ContactPage({ copy, lang }) {
 						<input
 							className='hidden-field'
 							type='text'
-							name='website'
+							name='_gotcha'
 							tabIndex='-1'
 							autoComplete='off'
 							aria-hidden='true'

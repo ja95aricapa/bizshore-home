@@ -2,9 +2,9 @@ import { NavLink, Outlet } from "react-router-dom";
 import { routes } from "../config/routes";
 import { siteConfig } from "../config/siteConfig";
 
-function SiteLayout({ lang, setLang, copy }) {
-	const year = new Date().getFullYear();
+const currentYear = new Date().getFullYear();
 
+function SiteLayout({ lang, setLang, copy }) {
 	return (
 		<div className='site-shell'>
 			<header className='site-header'>
@@ -88,7 +88,7 @@ function SiteLayout({ lang, setLang, copy }) {
 
 				<div className='footer-bottom'>
 					<span>
-						© {year} {copy.brand}. {copy.footer.rights}
+						© {currentYear} {copy.brand}. {copy.footer.rights}
 					</span>
 					<div className='footer-social' aria-label='Redes sociales'>
 						<a
