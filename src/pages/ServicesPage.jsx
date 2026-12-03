@@ -26,6 +26,8 @@ function ServicesPage({ copy, lang }) {
 					<figure className='services-media services-media-large'>
 						<img
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-20.jpg'
+							width='1024'
+							height='683'
 							alt='Reunion tecnica del equipo de desarrollo'
 							loading='lazy'
 						/>
@@ -33,6 +35,8 @@ function ServicesPage({ copy, lang }) {
 					<figure className='services-media'>
 						<img
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-14.jpg'
+							width='1024'
+							height='683'
 							alt='Consultores colaborando en decisiones de software'
 							loading='lazy'
 						/>
@@ -40,6 +44,8 @@ function ServicesPage({ copy, lang }) {
 					<figure className='services-media'>
 						<img
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-43.jpg'
+							width='1440'
+							height='810'
 							alt='Infraestructura de estaciones de trabajo tecnicas'
 							loading='lazy'
 						/>

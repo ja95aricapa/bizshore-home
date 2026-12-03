@@ -19,6 +19,8 @@ function NotFoundPage({ copy, lang }) {
 				<figure className='notfound-media'>
 					<img
 						src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-15.jpg'
+						width='1024'
+						height='683'
 						alt='Ilustracion de pieza perdida en el sistema'
 						loading='lazy'
 					/>

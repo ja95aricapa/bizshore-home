@@ -47,6 +47,8 @@ function HomePage({ copy, lang }) {
 					<figure className='hero-media'>
 						<img
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-46.jpg'
+							width='1366'
+							height='715'
 							alt='Consultor de BizShore en entorno corporativo'
 							fetchPriority='high'
 						/>
@@ -63,6 +65,8 @@ function HomePage({ copy, lang }) {
 				<figure className='home-wide-media'>
 					<img
 						src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-22.jpg'
+						width='1024'
+						height='684'
 						alt='Equipo revisando metricas de software y analitica'
 						loading='lazy'
 					/>

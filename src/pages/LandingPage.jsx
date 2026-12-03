@@ -19,6 +19,8 @@ function LandingPage({ copy, lang }) {
 					<figure className='landing-media'>
 						<img
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-27.jpg'
+							width='1024'
+							height='683'
 							alt='Consultoria personalizada para transformacion digital'
 							loading='lazy'
 						/>

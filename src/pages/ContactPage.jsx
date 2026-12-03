@@ -75,6 +75,8 @@ function ContactPage({ copy, lang }) {
 						<figure className='contact-media'>
 							<img
 								src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-19.jpg'
+								width='1024'
+								height='683'
 								alt='Equipo de BizShore colaborando en oficina'
 								loading='lazy'
 							/>
