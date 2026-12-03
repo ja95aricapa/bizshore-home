@@ -1,9 +1,8 @@
 import SeoHead from "../seo/SeoHead";
+import { content } from "../content/siteContent";
 
 const copy = {
 	es: {
-		title: "Aviso de privacidad",
-		intro: "BizShore Solutions SAS trata los datos que envías por este sitio para responder tu consulta y dar seguimiento a la conversación que inicies.",
 		sections: [
 			["Responsable y contacto", "El responsable indicado en este sitio es BizShore Solutions SAS, con domicilio informado en Cali, Valle del Cauca, Colombia. Para consultas, actualización, corrección o reclamos sobre tus datos, escribe a contacto@bizshore.net e indica el correo usado en el formulario."],
 			["Datos y finalidad", "El formulario solicita nombre, correo electrónico y mensaje. Se usan para identificarte, responder la solicitud y mantener el seguimiento relacionado con ella. No envíes datos sensibles, financieros ni información de terceros que no sea necesaria."],
@@ -14,8 +13,6 @@ const copy = {
 		updated: "Borrador de trabajo actualizado el 2 de diciembre de 2026. Requiere validación de la empresa antes de publicar.",
 	},
 	en: {
-		title: "Privacy notice",
-		intro: "BizShore Solutions SAS uses the information you submit through this site to answer your inquiry and follow up on the conversation you start.",
 		sections: [
 			["Controller and contact", "The controller identified on this site is BizShore Solutions SAS, with its stated address in Cali, Valle del Cauca, Colombia. For questions, access, correction, updates, or complaints about your data, write to contacto@bizshore.net and include the email address used in the form."],
 			["Data and purpose", "The form asks for your name, email address, and message. They are used to identify you, answer your request, and follow up on it. Do not submit sensitive, financial, or unnecessary third-party information."],
@@ -29,14 +26,15 @@ const copy = {
 
 export default function PrivacyPage({ lang }) {
 	const page = copy[lang] ?? copy.es;
+	const metadata = content[lang]?.seo.privacy ?? content.es.seo.privacy;
 	return (
 		<>
-			<SeoHead meta={{ title: page.title, description: page.intro, path: "/privacidad", locale: lang === "es" ? "es_CO" : "en_US" }} />
+			<SeoHead meta={{ ...metadata, path: "/privacidad", locale: lang === "es" ? "es_CO" : "en_US" }} />
 			<section className='page-hero'>
 				<div className='page-hero-copy'>
 					<span className='page-hero-eyebrow'>{lang === "es" ? "Datos personales" : "Personal data"}</span>
-					<h1>{page.title}</h1>
-					<p className='page-subtitle'>{page.intro}</p>
+					<h1>{metadata.title}</h1>
+					<p className='page-subtitle'>{metadata.description}</p>
 				</div>
 			</section>
 			<section className='section legal-document'>

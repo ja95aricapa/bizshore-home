@@ -24,6 +24,11 @@ export const content = {
 				description:
 					"Habla con BizShore Solutions SAS en Cali. Atendemos de lunes a viernes para consultoria y desarrollo de software a medida.",
 			},
+			privacy: {
+				title: "Aviso de privacidad",
+				description:
+					"BizShore Solutions SAS trata los datos que envías por este sitio para responder tu consulta y dar seguimiento a la conversación que inicies.",
+			},
 			landing: {
 				title: "Landing: diagnostico tecnico inicial",
 				description:
@@ -252,6 +257,11 @@ export const content = {
 				title: "Contact BizShore Solutions SAS",
 				description:
 					"Reach our team in Cali, Colombia to discuss consulting and custom software development requirements.",
+			},
+			privacy: {
+				title: "Privacy notice",
+				description:
+					"BizShore Solutions SAS uses the information you submit through this site to answer your inquiry and follow up on the conversation you start.",
 			},
 			landing: {
 				title: "Landing: free initial technical assessment",
