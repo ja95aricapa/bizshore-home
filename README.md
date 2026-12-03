@@ -40,6 +40,8 @@ y el [contrato de lifecycle de BizShore](https://github.com/ja95aricapa/bizshore
 - VITE_FORMSPREE_ENDPOINT: endpoint de Formspree para el formulario de contacto
 
 Si VITE_FORMSPREE_ENDPOINT no existe, el formulario mostrara aviso y ofrecera envio por correo directo.
+El cliente solo envía datos a una URL HTTPS con formato `https://formspree.io/f/<id>`; una URL distinta
+se rechaza sin transmitir el formulario. El identificador no es secreto y la URL queda pública en el bundle.
 El formulario usa el campo `_gotcha` de Formspree como honeypot y validacion nativa del navegador; limita
 el spam automatizado basico, pero la restriccion del dominio de origen y los filtros avanzados se configuran
 en el panel del formulario de Formspree.
@@ -61,6 +63,7 @@ inventario de nombres, consumidores y estado de compilación está en
 ## Calidad
 
 - Lint: npm run lint
+- Pruebas unitarias: npm test
 - Build: npm run build
 
 ## Despliegue

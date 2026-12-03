@@ -1,6 +1,6 @@
 # Validación del aviso de privacidad
 
-La ruta `/privacidad` y el consentimiento obligatorio del formulario son un borrador funcional. La revisión del código confirma que el formulario pide nombre, correo y mensaje, usa un honeypot y, cuando está configurado, envía el JSON al endpoint indicado por `VITE_FORMSPREE_ENDPOINT`. No se envían consultas si el endpoint no está configurado. El sitio carga fuentes desde Google Fonts.
+La ruta `/privacidad` y el consentimiento obligatorio del formulario son un borrador funcional. La revisión del código confirma que el formulario pide nombre, correo y mensaje, usa un honeypot y, cuando está configurado, envía el JSON solo a un endpoint HTTPS de Formspree con formato `https://formspree.io/f/<id>`. Un endpoint ausente o con otro origen/ruta se rechaza antes de enviar datos. El sitio carga fuentes desde Google Fonts.
 
 Antes de publicar el aviso como política definitiva, BizShore debe confirmar:
 

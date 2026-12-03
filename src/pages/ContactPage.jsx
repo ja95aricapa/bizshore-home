@@ -201,13 +201,18 @@ function ContactPage({ copy, lang }) {
 								{copy.contact.form.endpointMissing}
 							</p>
 						)}
+						{status === "invalid-endpoint" && (
+							<p className='form-state form-warning' role='status'>
+								{copy.contact.form.endpointInvalid}
+							</p>
+						)}
 						{status === "request-failed" && (
 							<p className='form-state form-error' role='status'>
 								{copy.contact.form.error}
 							</p>
 						)}
 
-						{(status === "missing-endpoint" || status === "request-failed") && (
+						{(status === "missing-endpoint" || status === "invalid-endpoint" || status === "request-failed") && (
 							<a
 								className='btn btn-ghost'
 								href={`mailto:${siteConfig.contactEmail}`}

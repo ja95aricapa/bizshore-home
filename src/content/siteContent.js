@@ -175,6 +175,8 @@ export const content = {
 				note: "El formulario envia datos por Formspree cuando se configura el endpoint.",
 				endpointMissing:
 					"Falta configurar VITE_FORMSPREE_ENDPOINT. Mientras tanto, usa correo directo.",
+				endpointInvalid:
+					"La configuración del formulario no es válida. No se enviaron tus datos; usa correo directo.",
 				success: "Gracias por escribirnos. Te responderemos en horario habil.",
 				error:
 					"No se pudo enviar el formulario en este momento. Intenta de nuevo o usa correo directo.",
@@ -403,6 +405,8 @@ export const content = {
 				note: "The form sends data through Formspree when endpoint is configured.",
 				endpointMissing:
 					"VITE_FORMSPREE_ENDPOINT is missing. For now, please use direct email.",
+				endpointInvalid:
+					"The form configuration is invalid. Your data was not sent; please use direct email.",
 				success:
 					"Thanks for reaching out. We will reply during business hours.",
 				error: "Form submission failed. Please try again or use direct email.",

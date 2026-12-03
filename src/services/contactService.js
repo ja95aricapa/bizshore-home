@@ -1,10 +1,17 @@
 import { siteConfig } from "../config/siteConfig";
+import { isAllowedContactEndpoint } from "./contactEndpoint";
 
 export async function submitContactForm(payload) {
 	if (!siteConfig.formspreeEndpoint) {
 		return {
 			ok: false,
 			reason: "missing-endpoint",
+		};
+	}
+	if (!isAllowedContactEndpoint(siteConfig.formspreeEndpoint)) {
+		return {
+			ok: false,
+			reason: "invalid-endpoint",
 		};
 	}
 
