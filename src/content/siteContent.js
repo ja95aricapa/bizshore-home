@@ -6,6 +6,7 @@ export const content = {
 			home: "Inicio",
 			services: "Servicios",
 			contact: "Contactenos",
+			privacy: "Privacidad",
 		},
 		seo: {
 			home: {
@@ -233,6 +234,7 @@ export const content = {
 			home: "Home",
 			services: "Services",
 			contact: "Contact",
+			privacy: "Privacy",
 		},
 		seo: {
 			home: {

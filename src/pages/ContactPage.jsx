@@ -34,6 +34,7 @@ function ContactPage({ copy, lang }) {
 			email: formData.get("email"),
 			message: formData.get("message"),
 			source: "bizshore-home-contact-page",
+			privacy_consent: formData.get("privacy_consent") === "on",
 			_gotcha: honeypot,
 		};
 
@@ -166,6 +167,14 @@ function ContactPage({ copy, lang }) {
 							autoComplete='off'
 							aria-hidden='true'
 						/>
+
+						<label className='privacy-consent'>
+							<input type='checkbox' name='privacy_consent' required />
+							<span>
+								{lang === "es" ? "Autorizo el tratamiento de mis datos para atender esta consulta y confirmo que leí el " : "I authorize the use of my data to respond to this inquiry and confirm that I have read the "}
+								<a href='/privacidad'>{lang === "es" ? "aviso de privacidad" : "privacy notice"}</a>.
+							</span>
+						</label>
 
 						<div className='form-actions'>
 							<button

@@ -1,0 +1,14 @@
+# Validación del aviso de privacidad
+
+La ruta `/privacidad` y el consentimiento obligatorio del formulario son un borrador funcional. La revisión del código confirma que el formulario pide nombre, correo y mensaje, usa un honeypot y, cuando está configurado, envía el JSON al endpoint indicado por `VITE_FORMSPREE_ENDPOINT`. No se envían consultas si el endpoint no está configurado. El sitio carga fuentes desde Google Fonts.
+
+Antes de publicar el aviso como política definitiva, BizShore debe confirmar:
+
+- razón social y datos de identificación/domicilio que deben figurar como responsable;
+- procedimiento y canal para consultas y reclamos de titulares;
+- periodo de conservación por tipo de consulta y criterio de eliminación;
+- región, retención, subencargados y condiciones contractuales del formulario Formspree activo;
+- cómo se conservará evidencia de la autorización y cómo se atenderá su revocación;
+- si existen cookies, formularios o integraciones adicionales en la configuración efectiva del sitio.
+
+No incluir datos de cuenta, llaves ni tokens en el sitio o en este documento. Esta lista requiere validación empresarial/jurídica; la compilación local no demuestra conformidad legal ni la configuración efectiva del proveedor.

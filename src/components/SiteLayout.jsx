@@ -67,6 +67,9 @@ function SiteLayout({ lang, setLang, copy }) {
 							<li>
 								<NavLink to={routes.contact}>{copy.nav.contact}</NavLink>
 							</li>
+							<li>
+								<NavLink to={routes.privacy}>{copy.nav.privacy}</NavLink>
+							</li>
 						</ul>
 					</div>
 

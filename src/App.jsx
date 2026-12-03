@@ -7,6 +7,7 @@ import ContactPage from "./pages/ContactPage";
 import HomePage from "./pages/HomePage";
 import LandingPage from "./pages/LandingPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import PrivacyPage from "./pages/PrivacyPage";
 import ServicesPage from "./pages/ServicesPage";
 
 function App() {
@@ -31,6 +32,10 @@ function App() {
 				<Route
 					path={routes.contact}
 					element={<ContactPage copy={copy} lang={lang} />}
+				/>
+				<Route
+					path={routes.privacy}
+					element={<PrivacyPage lang={lang} />}
 				/>
 				<Route
 					path={routes.landing}

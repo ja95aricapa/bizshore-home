@@ -43,6 +43,9 @@ Si VITE_FORMSPREE_ENDPOINT no existe, el formulario mostrara aviso y ofrecera en
 El formulario usa el campo `_gotcha` de Formspree como honeypot y validacion nativa del navegador; limita
 el spam automatizado basico, pero la restriccion del dominio de origen y los filtros avanzados se configuran
 en el panel del formulario de Formspree.
+El formulario requiere consentimiento explícito y enlaza el borrador bilingüe `/privacidad`. Revisa
+[`docs/PRIVACIDAD-VALIDACION-PENDIENTE.md`](docs/PRIVACIDAD-VALIDACION-PENDIENTE.md) antes de publicar:
+la empresa debe confirmar los datos del responsable, los plazos y las condiciones del proveedor.
 Estas variables son configuración pública de compilación, no secretos. El
 despliegue publica solo el bundle estático; el servidor no requiere ni lee un
 `.env` para servirlo. Si se mantiene una copia privada de `.env` en el host, es
@@ -84,4 +87,5 @@ El proyecto incluye:
 - /
 - /servicios
 - /contactenos
-- /landing/diagnostico-software (ruta publica no visible en menu)
+- /privacidad
+- /servicios/diagnostico-software (ruta publica no visible en menu)

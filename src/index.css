@@ -527,6 +527,33 @@ p {
 	margin-top: 28px;
 }
 
+.legal-document {
+	max-width: 900px;
+	margin-inline: auto;
+	padding-inline: clamp(18px, 4vw, 42px);
+}
+
+.legal-document article {
+	display: grid;
+	gap: 8px;
+}
+
+.legal-document h2 {
+	font-size: 1.15rem;
+	margin: 0;
+}
+
+.legal-document p {
+	line-height: 1.7;
+}
+
+.legal-document-note {
+	border-top: 1px solid var(--surface-border);
+	padding-top: 14px;
+	color: var(--muted);
+	font-size: 0.82rem;
+}
+
 .section-heading {
 	display: grid;
 	gap: 6px;
@@ -744,6 +771,26 @@ p {
 .contact-form {
 	display: grid;
 	gap: 12px;
+}
+
+.privacy-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 0.88rem;
+	line-height: 1.55;
+}
+
+.privacy-consent input {
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	margin-top: 2px;
+}
+
+.privacy-consent a {
+	color: var(--accent-strong);
+	text-underline-offset: 3px;
 }
 
 .form-row {
