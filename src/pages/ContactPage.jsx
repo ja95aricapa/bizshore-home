@@ -168,13 +168,15 @@ function ContactPage({ copy, lang }) {
 							aria-hidden='true'
 						/>
 
-						<label className='privacy-consent'>
-							<input type='checkbox' name='privacy_consent' required />
+						<div className='privacy-consent'>
+							<input id='privacy-consent' type='checkbox' name='privacy_consent' required />
 							<span>
-								{lang === "es" ? "Autorizo el tratamiento de mis datos para atender esta consulta y confirmo que leí el " : "I authorize the use of my data to respond to this inquiry and confirm that I have read the "}
+								<label htmlFor='privacy-consent'>
+									{lang === "es" ? "Autorizo el tratamiento de mis datos para atender esta consulta y confirmo que leí el" : "I authorize the use of my data to respond to this inquiry and confirm that I have read the"}
+								</label>{" "}
 								<a href='/privacidad'>{lang === "es" ? "aviso de privacidad" : "privacy notice"}</a>.
 							</span>
-						</label>
+						</div>
 
 						<div className='form-actions'>
 							<button
