@@ -172,7 +172,8 @@ export const content = {
 				messagePlaceholder: "Describe brevemente lo que necesitas.",
 				submit: "Enviar mensaje",
 				submitting: "Enviando...",
-				note: "El formulario envia datos por Formspree cuando se configura el endpoint.",
+				note: "El formulario se habilita solo cuando el aviso de privacidad está aprobado y el servicio de envío está configurado.",
+				privacyApprovalMissing: "El formulario está desactivado mientras se confirma y publica el aviso de privacidad y las condiciones del servicio. Puedes escribirnos directamente.",
 				endpointMissing:
 					"Falta configurar VITE_FORMSPREE_ENDPOINT. Mientras tanto, usa correo directo.",
 				endpointInvalid:
@@ -402,7 +403,8 @@ export const content = {
 				messagePlaceholder: "Briefly describe what you need.",
 				submit: "Send message",
 				submitting: "Sending...",
-				note: "The form sends data through Formspree when endpoint is configured.",
+				note: "The form is enabled only after the privacy notice is approved and the submission service is configured.",
+				privacyApprovalMissing: "The form is disabled while the privacy notice and submission service terms are being confirmed. You can contact us directly.",
 				endpointMissing:
 					"VITE_FORMSPREE_ENDPOINT is missing. For now, please use direct email.",
 				endpointInvalid:

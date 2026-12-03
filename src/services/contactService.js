@@ -1,17 +1,15 @@
-import { siteConfig } from "../config/siteConfig";
-import { isAllowedContactEndpoint } from "./contactEndpoint";
+import { siteConfig } from "../config/siteConfig.js";
+import { contactFormUnavailableReason } from "./contactEndpoint.js";
 
 export async function submitContactForm(payload) {
-	if (!siteConfig.formspreeEndpoint) {
+	const unavailableReason = contactFormUnavailableReason({
+		privacyApproved: siteConfig.contactFormPrivacyApproved,
+		endpoint: siteConfig.formspreeEndpoint,
+	});
+	if (unavailableReason) {
 		return {
 			ok: false,
-			reason: "missing-endpoint",
-		};
-	}
-	if (!isAllowedContactEndpoint(siteConfig.formspreeEndpoint)) {
-		return {
-			ok: false,
-			reason: "invalid-endpoint",
+			reason: unavailableReason,
 		};
 	}
 

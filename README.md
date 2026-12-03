@@ -38,16 +38,17 @@ y el [contrato de lifecycle de BizShore](https://github.com/ja95aricapa/bizshore
 
 - VITE_SITE_URL: URL publica del sitio (ejemplo: <https://www.bizshore.net>)
 - VITE_FORMSPREE_ENDPOINT: endpoint de Formspree para el formulario de contacto
+- VITE_CONTACT_FORM_PRIVACY_APPROVED: debe ser `true` solo después de confirmar y publicar el aviso, los plazos de conservación y las condiciones del proveedor
 
-Si VITE_FORMSPREE_ENDPOINT no existe, el formulario mostrara aviso y ofrecera envio por correo directo.
+El formulario queda deshabilitado y ofrece correo directo si falta el endpoint o el indicador de aprobación legal no es exactamente `true`.
 El cliente solo envía datos a una URL HTTPS con formato `https://formspree.io/f/<id>`; una URL distinta
 se rechaza sin transmitir el formulario. El identificador no es secreto y la URL queda pública en el bundle.
 El formulario usa el campo `_gotcha` de Formspree como honeypot y validacion nativa del navegador; limita
 el spam automatizado basico, pero la restriccion del dominio de origen y los filtros avanzados se configuran
 en el panel del formulario de Formspree.
-El formulario requiere consentimiento explícito y enlaza el borrador bilingüe `/privacidad`. Revisa
+El formulario requiere consentimiento explícito y enlaza `/privacidad`. Revisa
 [`docs/PRIVACIDAD-VALIDACION-PENDIENTE.md`](docs/PRIVACIDAD-VALIDACION-PENDIENTE.md) antes de publicar:
-la empresa debe confirmar los datos del responsable, los plazos y las condiciones del proveedor.
+la empresa debe confirmar los datos del responsable, los plazos y las condiciones del proveedor. El indicador de aprobación no reemplaza esa revisión ni completa los datos faltantes.
 Estas variables son configuración pública de compilación, no secretos. El
 despliegue publica solo el bundle estático; el servidor no requiere ni lee un
 `.env` para servirlo. Si se mantiene una copia privada de `.env` en el host, es

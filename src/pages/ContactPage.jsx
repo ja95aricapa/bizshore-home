@@ -2,10 +2,15 @@ import { useState } from "react";
 import { routes } from "../config/routes";
 import { siteConfig } from "../config/siteConfig";
 import SeoHead from "../seo/SeoHead";
+import { contactFormUnavailableReason } from "../services/contactEndpoint";
 import { submitContactForm } from "../services/contactService";
 
 function ContactPage({ copy, lang }) {
 	const [status, setStatus] = useState("idle");
+	const formUnavailableReason = contactFormUnavailableReason({
+		privacyApproved: siteConfig.contactFormPrivacyApproved,
+		endpoint: siteConfig.formspreeEndpoint,
+	});
 
 	const handleSubmit = async (event) => {
 		event.preventDefault();
@@ -15,8 +20,8 @@ function ContactPage({ copy, lang }) {
 			return;
 		}
 
-		if (!siteConfig.formspreeEndpoint) {
-			setStatus("missing-endpoint");
+		if (formUnavailableReason) {
+			setStatus(formUnavailableReason);
 			return;
 		}
 
@@ -121,6 +126,18 @@ function ContactPage({ copy, lang }) {
 							<h3>{copy.contact.form.title}</h3>
 							<p className='contact-form-intro'>{copy.contact.form.intro}</p>
 						</header>
+						{formUnavailableReason && (
+							<div className='form-state form-warning' role='status'>
+								<p>{formUnavailableReason === "privacy-approval-required"
+									? copy.contact.form.privacyApprovalMissing
+									: formUnavailableReason === "invalid-endpoint"
+										? copy.contact.form.endpointInvalid
+										: copy.contact.form.endpointMissing}</p>
+								<a href={`mailto:${siteConfig.contactEmail}`}>
+									{copy.contact.form.directEmail}
+								</a>
+							</div>
+						)}
 
 						<div className='form-row'>
 							<div className='form-field'>
@@ -132,6 +149,7 @@ function ContactPage({ copy, lang }) {
 									autoComplete='name'
 									maxLength={120}
 									placeholder={copy.contact.form.namePlaceholder}
+								disabled={Boolean(formUnavailableReason) || status === "submitting"}
 									required
 								/>
 							</div>
@@ -144,6 +162,7 @@ function ContactPage({ copy, lang }) {
 									autoComplete='email'
 									maxLength={254}
 									placeholder={copy.contact.form.emailPlaceholder}
+								disabled={Boolean(formUnavailableReason) || status === "submitting"}
 									required
 								/>
 							</div>
@@ -157,6 +176,7 @@ function ContactPage({ copy, lang }) {
 								rows='5'
 								maxLength={5000}
 								placeholder={copy.contact.form.messagePlaceholder}
+							disabled={Boolean(formUnavailableReason) || status === "submitting"}
 								required
 							/>
 						</div>
@@ -168,10 +188,11 @@ function ContactPage({ copy, lang }) {
 							tabIndex='-1'
 							autoComplete='off'
 							aria-hidden='true'
+							disabled={Boolean(formUnavailableReason) || status === "submitting"}
 						/>
 
 						<div className='privacy-consent'>
-							<input id='privacy-consent' type='checkbox' name='privacy_consent' required />
+							<input id='privacy-consent' type='checkbox' name='privacy_consent' disabled={Boolean(formUnavailableReason) || status === "submitting"} required />
 							<span>
 								<label htmlFor='privacy-consent'>
 									{lang === "es" ? "Autorizo el tratamiento de mis datos para atender esta consulta y confirmo que leí el" : "I authorize the use of my data to respond to this inquiry and confirm that I have read the"}
@@ -184,7 +205,7 @@ function ContactPage({ copy, lang }) {
 							<button
 								type='submit'
 								className='btn btn-primary'
-								disabled={status === "submitting"}
+								disabled={Boolean(formUnavailableReason) || status === "submitting"}
 							>
 								{status === "submitting"
 									? copy.contact.form.submitting

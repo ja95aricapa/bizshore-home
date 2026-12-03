@@ -21,3 +21,16 @@ export function isAllowedContactEndpoint(value) {
 		return false;
 	}
 }
+
+export function contactFormUnavailableReason({ privacyApproved, endpoint }) {
+	if (privacyApproved !== true) {
+		return "privacy-approval-required";
+	}
+	if (!endpoint) {
+		return "missing-endpoint";
+	}
+	if (!isAllowedContactEndpoint(endpoint)) {
+		return "invalid-endpoint";
+	}
+	return null;
+}
