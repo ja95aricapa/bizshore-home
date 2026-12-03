@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
 import { routes } from "./config/routes";
@@ -13,6 +13,10 @@ import ServicesPage from "./pages/ServicesPage";
 function App() {
 	const [lang, setLang] = useState("es");
 	const copy = useMemo(() => content[lang], [lang]);
+
+	useEffect(() => {
+		document.documentElement.lang = lang === "es" ? "es" : "en";
+	}, [lang]);
 
 	return (
 		<Routes>

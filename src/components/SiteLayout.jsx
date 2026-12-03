@@ -7,6 +7,9 @@ const currentYear = new Date().getFullYear();
 function SiteLayout({ lang, setLang, copy }) {
 	return (
 		<div className='site-shell'>
+			<a className='skip-link' href='#main-content'>
+				{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+			</a>
 			<header className='site-header'>
 				<div className='brand-wrap'>
 					<p className='eyebrow'>{copy.location}</p>
@@ -17,7 +20,7 @@ function SiteLayout({ lang, setLang, copy }) {
 				</div>
 
 				<div className='header-actions'>
-					<nav aria-label='Principal'>
+					<nav aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
 						<ul className='menu'>
 							<li>
 								<NavLink to={routes.home} end>
@@ -44,7 +47,7 @@ function SiteLayout({ lang, setLang, copy }) {
 				</div>
 			</header>
 
-			<main>
+			<main id='main-content' tabIndex='-1'>
 				<Outlet />
 			</main>
 

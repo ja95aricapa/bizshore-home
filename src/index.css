@@ -84,6 +84,30 @@ img {
 	overflow: clip;
 }
 
+.skip-link {
+	position: fixed;
+	left: 16px;
+	top: 8px;
+	z-index: 100;
+	transform: translateY(-160%);
+	border-radius: var(--radius-s);
+	padding: 10px 14px;
+	color: #fff;
+	background: var(--ink-strong);
+	font-weight: 700;
+}
+
+.skip-link:focus-visible {
+	transform: translateY(0);
+	outline: 3px solid var(--accent-alt);
+	outline-offset: 3px;
+}
+
+main:focus {
+	outline: 3px solid var(--accent-alt);
+	outline-offset: -4px;
+}
+
 /* Header */
 .site-header {
 	position: sticky;
