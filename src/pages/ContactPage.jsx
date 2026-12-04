@@ -1,16 +1,27 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { routes } from "../config/routes";
 import { siteConfig } from "../config/siteConfig";
 import SeoHead from "../seo/SeoHead";
 import { contactFormUnavailableReason } from "../services/contactEndpoint";
 import { submitContactForm } from "../services/contactService";
 
+/** Renders the public contact form and keeps submission feedback in the user's focus context.
+ * @param {{ copy: object, lang: string }} props Localized page copy and active language.
+ * @returns {JSX.Element} Contact page content.
+ */
 function ContactPage({ copy, lang }) {
 	const [status, setStatus] = useState("idle");
+	const statusMessageRef = useRef(null);
 	const formUnavailableReason = contactFormUnavailableReason({
 		privacyApproved: siteConfig.contactFormPrivacyApproved,
 		endpoint: siteConfig.formspreeEndpoint,
 	});
+
+	useEffect(() => {
+		if (["success", "missing-endpoint", "invalid-endpoint", "request-failed"].includes(status)) {
+			statusMessageRef.current?.focus();
+		}
+	}, [status]);
 
 	const handleSubmit = async (event) => {
 		event.preventDefault();
@@ -215,22 +226,22 @@ function ContactPage({ copy, lang }) {
 						</div>
 
 						{status === "success" && (
-							<p className='form-state form-success' role='status'>
+							<p ref={statusMessageRef} className='form-state form-success' role='status' tabIndex={-1}>
 								{copy.contact.form.success}
 							</p>
 						)}
 						{status === "missing-endpoint" && (
-							<p className='form-state form-warning' role='status'>
+							<p ref={statusMessageRef} className='form-state form-warning' role='status' tabIndex={-1}>
 								{copy.contact.form.endpointMissing}
 							</p>
 						)}
 						{status === "invalid-endpoint" && (
-							<p className='form-state form-warning' role='status'>
+							<p ref={statusMessageRef} className='form-state form-warning' role='status' tabIndex={-1}>
 								{copy.contact.form.endpointInvalid}
 							</p>
 						)}
 						{status === "request-failed" && (
-							<p className='form-state form-error' role='alert'>
+							<p ref={statusMessageRef} className='form-state form-error' role='alert' tabIndex={-1}>
 								{copy.contact.form.error}
 							</p>
 						)}
