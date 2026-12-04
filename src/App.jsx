@@ -9,13 +9,15 @@ import LandingPage from "./pages/LandingPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import ServicesPage from "./pages/ServicesPage";
+import { readLanguagePreference, saveLanguagePreference } from "./services/languagePreference";
 
 function App() {
-	const [lang, setLang] = useState("es");
+	const [lang, setLang] = useState(readLanguagePreference);
 	const copy = useMemo(() => content[lang], [lang]);
 
 	useEffect(() => {
 		document.documentElement.lang = lang === "es" ? "es" : "en";
+		saveLanguagePreference(lang);
 	}, [lang]);
 
 	return (
