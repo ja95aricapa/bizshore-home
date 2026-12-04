@@ -421,8 +421,8 @@ p {
 .btn-primary {
 	background: linear-gradient(
 		130deg,
-		var(--accent) 0%,
-		var(--accent-alt) 100%
+		var(--accent-strong) 0%,
+		var(--accent-alt-strong) 100%
 	);
 	color: #fff;
 	box-shadow:
