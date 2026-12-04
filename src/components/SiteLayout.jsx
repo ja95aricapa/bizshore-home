@@ -40,9 +40,9 @@ function SiteLayout({ lang, setLang, copy }) {
 						type='button'
 						className='lang-toggle'
 						onClick={() => setLang(lang === "es" ? "en" : "es")}
-						aria-label='Cambiar idioma / Change language'
+						aria-label={lang === "es" ? "Cambiar idioma a inglés" : "Switch language to Spanish"}
 					>
-						{lang === "es" ? "EN" : "ES"}
+						<span lang={lang === "es" ? "en" : "es"}>{lang === "es" ? "EN" : "ES"}</span>
 					</button>
 				</div>
 			</header>
