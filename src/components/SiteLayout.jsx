@@ -96,27 +96,21 @@ function SiteLayout({ lang, setLang, copy }) {
 					<span>
 						© {currentYear} {copy.brand}. {copy.footer.rights}
 					</span>
-					<div className='footer-social' aria-label='Redes sociales'>
-						<a
-							href={`mailto:${siteConfig.contactEmail}`}
-							aria-label='Email'
-							title='Email'
-						>
-							@
+					<nav className='footer-social' aria-label={lang === 'es' ? 'Canales de contacto' : 'Contact options'}>
+						<a href={`mailto:${siteConfig.contactEmail}`}>
+							Email
 						</a>
-						<a href='tel:+573187519090' aria-label='Telefono' title='Telefono'>
-							T
+						<a href='tel:+573187519090'>
+							{lang === 'es' ? 'Teléfono' : 'Phone'}
 						</a>
 						<a
 							href={`https://wa.me/573187519090`}
-							aria-label='WhatsApp'
-							title='WhatsApp'
 							target='_blank'
 							rel='noreferrer'
 						>
-							W
+							WhatsApp
 						</a>
-					</div>
+					</nav>
 				</div>
 			</footer>
 		</div>

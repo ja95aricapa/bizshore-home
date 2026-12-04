@@ -1126,15 +1126,16 @@ textarea:focus,
 
 .footer-social {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 8px;
 }
 
 .footer-social a {
 	display: inline-grid;
 	place-items: center;
-	width: 34px;
-	height: 34px;
-	border-radius: 50%;
+	min-height: 44px;
+	padding: 0 12px;
+	border-radius: 999px;
 	background: rgba(15, 157, 114, 0.1);
 	color: var(--accent-strong);
 	text-decoration: none;
