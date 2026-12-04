@@ -86,13 +86,20 @@ test("primary CTA text and keyboard focus indicator contrast against their surfa
 	}
 });
 
-test("contact success, warning, and error states retain readable text on their actual CSS backgrounds", () => {
+test("contact feedback text retains contrast on cards over white and page-gradient surfaces", () => {
 	const tokens = rootTokens();
 	const white = parseColor("#ffffff", tokens);
+	const gradientEnd = parseColor("#e7f0ea", tokens);
+	const cardSurfaces = [
+		opaqueColor(parseColor("--surface-strong", tokens), white),
+		opaqueColor(parseColor("--surface-strong", tokens), gradientEnd),
+	];
 	for (const selector of [".form-success", ".form-warning", ".form-error"]) {
 		const rule = declarations(declarationBlock(selector));
-		const foreground = opaqueColor(parseColor(rule.color, tokens), white);
-		const background = opaqueColor(parseColor(rule.background, tokens), white);
-		assert.ok(contrast(foreground, background) >= 4.5, `${selector} text falls below 4.5:1`);
+		for (const surface of cardSurfaces) {
+			const foreground = opaqueColor(parseColor(rule.color, tokens), surface);
+			const background = opaqueColor(parseColor(rule.background, tokens), surface);
+			assert.ok(contrast(foreground, background) >= 4.5, `${selector} text falls below 4.5:1`);
+		}
 	}
 });
