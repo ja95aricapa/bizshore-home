@@ -860,7 +860,7 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-	color: rgba(79, 99, 89, 0.65);
+	color: var(--muted);
 }
 
 input:hover,
@@ -873,9 +873,14 @@ textarea:focus,
 .lang-toggle:focus,
 .btn:focus,
 .menu a:focus {
-	outline: none;
 	border-color: var(--accent);
 	box-shadow: 0 0 0 4px rgba(15, 157, 114, 0.18);
+}
+
+:focus-visible,
+.form-state[tabindex="-1"]:focus {
+	outline: 3px solid var(--accent-alt-strong);
+	outline-offset: 3px;
 }
 
 .hidden-field {
