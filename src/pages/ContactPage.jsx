@@ -118,7 +118,7 @@ function ContactPage({ copy, lang }) {
 						</ul>
 					</aside>
 
-					<form className='contact-form' onSubmit={handleSubmit}>
+					<form className='contact-form' onSubmit={handleSubmit} aria-busy={status === "submitting"}>
 						<header className='contact-form-head'>
 							<span className='contact-form-eyebrow'>
 								{copy.contact.form.eyebrow}
@@ -230,7 +230,7 @@ function ContactPage({ copy, lang }) {
 							</p>
 						)}
 						{status === "request-failed" && (
-							<p className='form-state form-error' role='status'>
+							<p className='form-state form-error' role='alert'>
 								{copy.contact.form.error}
 							</p>
 						)}

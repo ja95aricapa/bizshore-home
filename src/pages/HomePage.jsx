@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { routes } from "../config/routes";
-import { siteConfig } from "../config/siteConfig";
 import SeoHead from "../seo/SeoHead";
 
 function HomePage({ copy, lang }) {
@@ -23,12 +22,9 @@ function HomePage({ copy, lang }) {
 						<p className='hero-subtitle'>{copy.hero.subtitle}</p>
 
 						<div className='hero-actions'>
-							<a
-								className='btn btn-primary'
-								href={`mailto:${siteConfig.contactEmail}`}
-							>
+							<Link className='btn btn-primary' to={routes.contact}>
 								{copy.cta.primary}
-							</a>
+							</Link>
 							<Link className='btn btn-ghost' to={routes.services}>
 								{copy.cta.secondary}
 							</Link>

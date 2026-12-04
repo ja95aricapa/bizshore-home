@@ -41,7 +41,7 @@ export const content = {
 			},
 		},
 		cta: {
-			primary: "Agendar llamada",
+			primary: "Contáctanos",
 			secondary: "Nuestros servicios",
 			contact: "Escribenos",
 		},
@@ -278,7 +278,7 @@ export const content = {
 			},
 		},
 		cta: {
-			primary: "Schedule a call",
+			primary: "Contact us",
 			secondary: "View services",
 			contact: "Get in touch",
 		},
