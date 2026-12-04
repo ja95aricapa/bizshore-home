@@ -36,6 +36,14 @@ almacena esos envíos ni los procesa en el host.
 
 ## Operación y límites
 
+- **Logs de runtime (D23):** Home publica archivos estáticos y no tiene un
+  proceso de servidor propio; los `console.log` de scripts de build son salida
+  de CI, no telemetría de producción. El access log HTTP lo genera Caddy, cuya
+  configuración y recolección pertenecen a `bizshore-platform`. Por eso la
+  conformance D23 del checkout de Home no demuestra el estado del log de borde:
+  ese contrato se valida en Platform y la cobertura real se comprueba en la
+  lectura del host. Si Home incorpora SSR, backend o un worker, deberá declarar
+  su fuente de logs en `bizshore.logs.json` y validar D23 desde su CI.
 - Local: `npm run lint` y `npm run build`; el controlador expone `bizshore-devops ci home`.
 - Publicar: `bizshore-devops build home` y `bizshore-devops deploy home` desde un checkout
   limpio en `main` que coincida con GitHub.
