@@ -30,7 +30,11 @@ function HomePage({ copy, lang }) {
 							</Link>
 						</div>
 
-						<div className='stats-grid' aria-label='Indicadores principales'>
+						<div
+							className='stats-grid'
+							role='group'
+							aria-label={lang === 'es' ? 'Indicadores principales' : 'Key indicators'}
+						>
 							{copy.hero.stats.map((stat) => (
 								<article key={stat.label} className='stat-card'>
 									<p className='stat-value'>{stat.value}</p>
