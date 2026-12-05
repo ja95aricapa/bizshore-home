@@ -224,6 +224,11 @@ function ContactPage({ copy, lang }) {
 							</button>
 							<p className='form-note'>{copy.contact.form.note}</p>
 						</div>
+						{status === "submitting" && (
+							<p className='form-state form-submitting' role='status'>
+								{copy.contact.form.submitting}
+							</p>
+						)}
 
 						{status === "success" && (
 							<p ref={statusMessageRef} className='form-state form-success' role='status' tabIndex={-1}>
