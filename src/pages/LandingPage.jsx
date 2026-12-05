@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import { routes } from "../config/routes";
 import SeoHead from "../seo/SeoHead";
 
+/** Renders the diagnosis landing page and routes its primary action to the web contact form.
+ * @param {{ copy: object, lang: string }} props Localized page copy and the active language.
+ * @returns {JSX.Element} Search metadata, diagnosis offer, contact action, and process steps.
+ */
 function LandingPage({ copy, lang }) {
 	return (
 		<>
