@@ -809,9 +809,9 @@ p {
 
 .privacy-consent input {
 	flex: 0 0 auto;
-	width: 18px;
-	height: 18px;
-	margin-top: 2px;
+	width: 24px;
+	height: 24px;
+	margin-top: 0;
 }
 
 .privacy-consent a {
