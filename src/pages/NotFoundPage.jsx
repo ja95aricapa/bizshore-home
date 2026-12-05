@@ -21,7 +21,7 @@ function NotFoundPage({ copy, lang }) {
 						src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-15.jpg'
 						width='1024'
 						height='683'
-						alt='Ilustracion de pieza perdida en el sistema'
+						alt={lang === 'es' ? 'Ilustración de una pieza perdida en el sistema' : 'Illustration of a missing piece in a system'}
 						loading='lazy'
 					/>
 					<div className='notfound-media-overlay' aria-hidden='true' />

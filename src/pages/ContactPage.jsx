@@ -93,7 +93,7 @@ function ContactPage({ copy, lang }) {
 								src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-19.jpg'
 								width='1024'
 								height='683'
-								alt='Equipo de BizShore colaborando en oficina'
+								alt={lang === 'es' ? 'Equipo de BizShore colaborando en una oficina' : 'BizShore team collaborating in an office'}
 								loading='lazy'
 							/>
 						</figure>

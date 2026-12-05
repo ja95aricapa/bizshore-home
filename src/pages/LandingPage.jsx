@@ -21,7 +21,7 @@ function LandingPage({ copy, lang }) {
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-27.jpg'
 							width='1024'
 							height='683'
-							alt='Consultoria personalizada para transformacion digital'
+							alt={lang === 'es' ? 'Consultoría personalizada para transformación digital' : 'Personalized consulting for digital transformation'}
 							loading='lazy'
 						/>
 					</figure>

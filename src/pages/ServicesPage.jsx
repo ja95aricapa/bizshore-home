@@ -28,7 +28,7 @@ function ServicesPage({ copy, lang }) {
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-20.jpg'
 							width='1024'
 							height='683'
-							alt='Reunion tecnica del equipo de desarrollo'
+							alt={lang === 'es' ? 'Reunión técnica del equipo de desarrollo' : 'Software development team in a technical meeting'}
 							loading='lazy'
 						/>
 					</figure>
@@ -37,7 +37,7 @@ function ServicesPage({ copy, lang }) {
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-14.jpg'
 							width='1024'
 							height='683'
-							alt='Consultores colaborando en decisiones de software'
+							alt={lang === 'es' ? 'Consultores colaborando en decisiones de software' : 'Consultants collaborating on software decisions'}
 							loading='lazy'
 						/>
 					</figure>
@@ -46,7 +46,7 @@ function ServicesPage({ copy, lang }) {
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-43.jpg'
 							width='1440'
 							height='810'
-							alt='Infraestructura de estaciones de trabajo tecnicas'
+							alt={lang === 'es' ? 'Infraestructura de estaciones de trabajo técnicas' : 'Technical workstation infrastructure'}
 							loading='lazy'
 						/>
 					</figure>

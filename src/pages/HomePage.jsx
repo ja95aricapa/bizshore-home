@@ -49,7 +49,7 @@ function HomePage({ copy, lang }) {
 							src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-46.jpg'
 							width='1366'
 							height='715'
-							alt='Consultor de BizShore en entorno corporativo'
+							alt={lang === 'es' ? 'Consultor de BizShore en entorno corporativo' : 'BizShore consultant in a corporate setting'}
 							fetchPriority='high'
 						/>
 					</figure>
@@ -67,7 +67,7 @@ function HomePage({ copy, lang }) {
 						src='/images/ITPro-IT-Solution-Divi-Child-Theme-Image-22.jpg'
 						width='1024'
 						height='684'
-						alt='Equipo revisando metricas de software y analitica'
+						alt={lang === 'es' ? 'Equipo revisando métricas de software y analítica' : 'Team reviewing software and analytics metrics'}
 						loading='lazy'
 					/>
 				</figure>
