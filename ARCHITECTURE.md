@@ -38,15 +38,17 @@ almacena esos envíos ni los procesa en el host.
 
 - **Logs de runtime (D23):** Home publica archivos estáticos y no tiene un
   proceso de servidor propio; los `console.log` de scripts de build son salida
-  de CI, no telemetría de producción. El vhost actual de Home no habilita logs
-  de acceso HTTP: la configuración global de Caddy emite sus propios eventos,
-  pero no activa el registro de peticiones por sitio. Caddy, las métricas del
-  borde y cualquier cambio de access logs pertenecen a `bizshore-platform`;
-  hoy el tráfico de Home se observa con métricas, no con una línea por petición.
-  Por eso D23 queda `not_verified` para Home y no se debe inferir cobertura de
-  logs de acceso desde el contrato global de Caddy. Si Home incorpora SSR,
-  backend o un worker, deberá declarar su fuente en `bizshore.logs.json` y
-  validar D23 desde su CI.
+  de CI, no telemetría de producción. Home no declara un logger propio y su
+  chequeo `logs-contract` queda `not_verified`. La entrada HTTP de Home sí
+  tiene un access log de metadata en `bizshore-platform/ops/caddy/apps/bizshore-home.caddy`:
+  emite `app=home`, `service=caddy`, `event=http_access`, elimina query strings
+  y headers y enmascara las IP directa y confiable. Platform declara ese vhost
+  en `bizshore.logs.json`; por ello la conformance del source delegado se
+  valida en Platform y no se atribuye al código del sitio. El contrato de red
+  de Platform registra que la configuración activa del host y el forwarding a
+  Loki requieren verificación operativa aparte. Si Home incorpora SSR, backend
+  o un worker, deberá declarar su logger propio en `bizshore.logs.json` y
+  validarlo desde su CI.
 - Local: `npm run lint` y `npm run build`; el controlador expone `bizshore-devops ci home`.
 - Publicar: `bizshore-devops build home` y `bizshore-devops deploy home` desde un checkout
   limpio en `main` que coincida con GitHub.
