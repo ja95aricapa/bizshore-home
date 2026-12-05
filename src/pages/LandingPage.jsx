@@ -1,5 +1,5 @@
+import { Link } from "react-router-dom";
 import { routes } from "../config/routes";
-import { siteConfig } from "../config/siteConfig";
 import SeoHead from "../seo/SeoHead";
 
 function LandingPage({ copy, lang }) {
@@ -38,12 +38,9 @@ function LandingPage({ copy, lang }) {
 						</ul>
 
 						<div className='landing-actions'>
-							<a
-								className='btn btn-primary'
-								href={`mailto:${siteConfig.contactEmail}?subject=Diagnostico%20BizShore`}
-							>
+							<Link className='btn btn-primary' to={routes.contact}>
 								{copy.landing.cta}
-							</a>
+							</Link>
 						</div>
 
 						<p className='landing-note'>{copy.landing.disclaimer}</p>
