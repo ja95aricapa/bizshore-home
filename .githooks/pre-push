@@ -4,7 +4,9 @@
 #   git config core.hooksPath .githooks
 # Para una excepción puntual existe `git push --no-verify`.
 set -euo pipefail
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# El árbol que se empuja (también desde un worktree), no el checkout donde vive el hook.
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR GIT_CONFIG_PARAMETERS GIT_CONFIG_COUNT
 cd "$REPO_ROOT"
 export BIZSHORE_CLI_PYTHON="${BIZSHORE_CLI_PYTHON:-$HOME/.local/share/bizshore-cli-venv/bin/python}"
 echo "==> pre-push: bizshore-devops ci home"
