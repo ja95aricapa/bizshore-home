@@ -1,0 +1,8 @@
+{
+  "contract_version": 1,
+  "sources": [],
+  "exempt": {
+    "reason": "Sitio informativo estático sin proceso propio: lo sirve el proxy, cuyo registro declara bizshore-platform",
+    "owner": "home"
+  }
+}
